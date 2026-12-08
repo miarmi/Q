@@ -1,8 +1,8 @@
-# Lab with ONE
+# Lab with Q
 
 A small self-hosted "lab": one server that runs small Go apps, a GitHub Actions
 pipeline that tests every change before it reaches production, and one real app
-on top of it, **ONE**: a single queue for your private mail, chats and
+on top of it, **Q**: a single queue for your private mail, chats and
 calendars, reviewed by Claude, where nothing is sent or changed without your
 Approve. A tiny `hello` app is included as the smallest example of an app.
 
@@ -19,7 +19,7 @@ This is a template. Nothing in it is configured for anybody yet.
 - A GitHub repository of your own that holds this code (create it yourself from
   this template; it can be private).
 - Go (the version in `go.mod`) to build and test on your own machine.
-- For ONE's review: a Claude API key (optional; ONE works without the review).
+- For Q's review: a Claude API key (optional; Q works without the review).
 
 ## Set it up
 
@@ -40,31 +40,31 @@ repeat them:
 4. `CLAUDE.md` holds the working rules (spec first, tests decide what ships).
    It is written for the agents that build in this repository.
 
-## ONE and its connections
+## Q and its connections
 
-ONE keeps its own data on the lab server and fetches by itself. There is no
-configuration file for it: the owner opens the **Connectors** page in ONE and
+Q keeps its own data on the lab server and fetches by itself. There is no
+configuration file for it: the owner opens the **Connectors** page in Q and
 enters what each source needs:
 
 - Gmail (mail), a Microsoft work mailbox and calendar (through Microsoft Graph),
   Google and iCloud calendars: the keys, app passwords or sign-ins that the page
   asks for, one section per source.
-- Claude: the API key, so that ONE can review what came in.
+- Claude: the API key, so that Q can review what came in.
 - Tokens for agents (a Claude connector, an optional "work tool" that may read
   one ready list) are made and revoked on the same page.
 - Chats (WhatsApp, Messenger, iMessage, SMS) come through an **optional** small
   program, the chat bridge, that runs on a Mac next to Beeper Desktop and hands
-  the chats to ONE. Without it ONE simply has no chats. See
-  `apps/one/bridge/README.md`.
+  the chats to Q. Without it Q simply has no chats. See
+  `apps/q/bridge/README.md`.
 
-`apps/one/SPEC.md` is what ONE must do, `apps/one/API.md` the agent interface,
-`apps/one/DESIGN.md` the design notes.
+`apps/q/SPEC.md` is what Q must do, `apps/q/API.md` the agent interface,
+`apps/q/DESIGN.md` the design notes.
 
 Not included: the push-notification app that the original lab used. labd and
 `appkit.Notify` still try to deliver notifications through an app named
 `notify`; without one they log and drop the message.
 
-Times: ONE's default time zone is Europe/Prague (`apps/one/handlers.go`);
+Times: Q's default time zone is Europe/Prague (`apps/q/handlers.go`);
 change it there if you live elsewhere.
 
 ## No warranty

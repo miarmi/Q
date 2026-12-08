@@ -13,13 +13,13 @@ cd "$tmp"
 git init -q -b main
 git config user.email t@example.invalid
 git config user.name test
-mkdir -p apps/one/acceptance apps/one/static apps/oneplus
-echo 'package main' >apps/one/main.go
-echo '1. a' >apps/one/SPEC.md
-echo '{}' >apps/one/app.json
-echo a >apps/one/acceptance/one.spec.ts
-echo a >apps/one/acceptance.lock
-echo a >apps/oneplus/style.css
+mkdir -p apps/q/acceptance apps/q/static apps/qplus
+echo 'package main' >apps/q/main.go
+echo '1. a' >apps/q/SPEC.md
+echo '{}' >apps/q/app.json
+echo a >apps/q/acceptance/one.spec.ts
+echo a >apps/q/acceptance.lock
+echo a >apps/qplus/style.css
 git add -A && git commit -qm base
 x="$(git rev-parse HEAD)"
 
@@ -44,33 +44,33 @@ expect() {
 }
 
 expect "nothing changed" short
-expect "css" short apps/one/static/app.css
-expect "image, font, readme" short apps/one/static/logo.png apps/one/static/f.woff2 apps/one/README.md
-expect "new css next to go" short apps/one/new.css
-expect "go code" full apps/one/main.go
-expect "html template" full apps/one/index.html
-expect "javascript" full apps/one/static/app.js
-expect "SPEC.md" full apps/one/SPEC.md
-expect "spec.md in other case" full apps/one/Spec.md
-expect "SPEC.md in a subfolder" full apps/one/docs/SPEC.md
-expect "app.json" full apps/one/app.json
-expect "lock" full apps/one/acceptance.lock
-expect "acceptance test" full apps/one/acceptance/one.spec.ts
-expect "markdown inside acceptance/" full apps/one/acceptance/notes.md
-expect "css inside a nested acceptance folder" full apps/one/static/acceptance/x.css
-expect "go file named like a stylesheet" full apps/one/style.css.go
-expect "stylesheet-looking name that is code" full apps/one/main.go.txt
-expect "html named like a readme" full apps/one/README.md.html
-expect "no extension" full apps/one/Makefile
-expect "uppercase extension is not trusted" full apps/one/static/Style.CSS
-expect "another app's css" full apps/oneplus/style.css
-expect "harmless plus one risky file" full apps/one/a.css apps/one/b.go
+expect "css" short apps/q/static/app.css
+expect "image, font, readme" short apps/q/static/logo.png apps/q/static/f.woff2 apps/q/README.md
+expect "new css next to go" short apps/q/new.css
+expect "go code" full apps/q/main.go
+expect "html template" full apps/q/index.html
+expect "javascript" full apps/q/static/app.js
+expect "SPEC.md" full apps/q/SPEC.md
+expect "spec.md in other case" full apps/q/Spec.md
+expect "SPEC.md in a subfolder" full apps/q/docs/SPEC.md
+expect "app.json" full apps/q/app.json
+expect "lock" full apps/q/acceptance.lock
+expect "acceptance test" full apps/q/acceptance/one.spec.ts
+expect "markdown inside acceptance/" full apps/q/acceptance/notes.md
+expect "css inside a nested acceptance folder" full apps/q/static/acceptance/x.css
+expect "go file named like a stylesheet" full apps/q/style.css.go
+expect "stylesheet-looking name that is code" full apps/q/main.go.txt
+expect "html named like a readme" full apps/q/README.md.html
+expect "no extension" full apps/q/Makefile
+expect "uppercase extension is not trusted" full apps/q/static/Style.CSS
+expect "another app's css" full apps/qplus/style.css
+expect "harmless plus one risky file" full apps/q/a.css apps/q/b.go
 expect "workflow" full .github/workflows/pipeline.yml
 expect "go.mod" full go.mod
 expect "e2e harness" full e2e/lib.sh
 expect "docs outside the app" full CLAUDE.md
-expect "a name with a newline and .go in it" full $'apps/one/a.css\nb.go'
-expect "a name with spaces" short "apps/one/my style.css"
+expect "a name with a newline and .go in it" full $'apps/q/a.css\nb.go'
+expect "a name with spaces" short "apps/q/my style.css"
 
 # verdict_is <name> <want>: the answer for the commit just made (against x)
 verdict_is() {
@@ -80,13 +80,13 @@ verdict_is() {
 }
 
 # a deletion of code and a rename of code to css are not harmless
-git checkout -q -B t "$x" && git rm -q apps/one/main.go && git commit -qm rm
+git checkout -q -B t "$x" && git rm -q apps/q/main.go && git commit -qm rm
 verdict_is "deleting code" full
-git checkout -q -B t "$x" && git mv apps/one/main.go apps/one/main.css && git commit -qm mv
+git checkout -q -B t "$x" && git mv apps/q/main.go apps/q/main.css && git commit -qm mv
 verdict_is "renaming code to css" full
 
 # a symlink named .css (even pointing at code)
-git checkout -q -B t "$x" && ln -s main.go apps/one/link.css && git add -A && git commit -qm link
+git checkout -q -B t "$x" && ln -s main.go apps/q/link.css && git add -A && git commit -qm link
 verdict_is "symlink named .css" full
 
 # the earlier commit must be an ancestor and known

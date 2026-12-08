@@ -10,7 +10,7 @@ const app = process.env.APP;
 const baseURL = process.env.BASE_URL;
 const projectDevices: Record<string, string> =
   JSON.parse(fs.readFileSync(path.join(__dirname, 'projects.json'), 'utf8'));
-if (!app || !/^[a-z][a-z0-9]{1,19}$/.test(app)) {
+if (!app || !/^[a-z][a-z0-9]{0,19}$/.test(app)) {
   throw new Error('Set APP to the app folder name, e.g. APP=hello');
 }
 if (!baseURL || !/^https?:\/\//.test(baseURL)) {

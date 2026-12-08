@@ -21,7 +21,7 @@ const (
 )
 
 // The owner decided on 2026-11-22 that a preview keeps getting the whole of
-// production's data even when it is real mail and files (ONE), so the limit
+// production's data even when it is real mail and files (Q), so the limit
 // is wide; the free disk (copyKeepFree) still stops a copy. A var for tests.
 var copyMaxBytes int64 = 16 << 30
 

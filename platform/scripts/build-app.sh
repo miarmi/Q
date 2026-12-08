@@ -7,7 +7,7 @@ name="${1:?usage: build-app.sh <app>}"
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 app_dir="$root/apps/$name"
 
-if [[ ! "$name" =~ ^[a-z][a-z0-9]{1,19}$ ]]; then
+if [[ ! "$name" =~ ^[a-z][a-z0-9]{0,19}$ ]]; then
   echo "invalid app name: $name" >&2
   exit 2
 fi

@@ -8,7 +8,7 @@ import (
 )
 
 var (
-	appNameRe     = regexp.MustCompile(`^[a-z][a-z0-9]{1,19}$`)
+	appNameRe     = regexp.MustCompile(`^[a-z][a-z0-9]{0,19}$`)
 	previewNameRe = regexp.MustCompile(`^[a-z0-9]([a-z0-9-]{0,28}[a-z0-9])?$`)
 	reservedApps  = map[string]bool{"lab": true, "www": true, "api": true, "mail": true}
 )

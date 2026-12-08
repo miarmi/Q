@@ -27,7 +27,7 @@ func TestValidNames(t *testing.T) {
 			t.Errorf("%q rejected", a)
 		}
 	}
-	for _, a := range []string{"a", "lab", "www", "api", "mail", "Hello", "my-app", "2app", strings.Repeat("a", 21), "a.b"} {
+	for _, a := range []string{"lab", "www", "api", "mail", "Hello", "my-app", "2app", strings.Repeat("a", 21), "a.b"} {
 		if validAppName(a) {
 			t.Errorf("%q accepted", a)
 		}

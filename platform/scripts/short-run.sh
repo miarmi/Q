@@ -18,7 +18,7 @@ cd "$root" || exit 0
 
 full() { printf 'full\n%s\n' "$1"; exit 0; }
 
-[[ "$app" =~ ^[a-z][a-z0-9]{1,19}$ ]] || full "not an app name"
+[[ "$app" =~ ^[a-z][a-z0-9]{0,19}$ ]] || full "not an app name"
 commit="$(git rev-parse -q --verify "$base^{commit}" 2>/dev/null)" || full "the earlier commit is unknown here"
 git merge-base --is-ancestor "$commit" HEAD 2>/dev/null || full "the earlier commit is not an ancestor of this one"
 

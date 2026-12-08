@@ -53,10 +53,10 @@ commit() { git add -A && git commit -qm change; }
 
 branch idea
 expect "nothing changed: none" '[]' "" idea
-echo c >apps/one/style.css && commit
-expect "only apps/one changed: one" '["one"]' "" idea
+echo c >apps/q/style.css && commit
+expect "only apps/q changed: one" '["one"]' "" idea
 echo c >apps/hello/style.css && commit
-expect "apps/one and apps/hello changed: both" '["hello","one"]' "" idea
+expect "apps/q and apps/hello changed: both" '["hello","one"]' "" idea
 
 branch deps; echo y >>go.mod && commit
 expect "go.mod changed: all" "$all" "" deps
@@ -68,12 +68,12 @@ branch docs; echo y >CLAUDE.md && mkdir -p platform/x && echo y >platform/x/f &&
 expect "no app and no shared file: none" '[]' "" docs
 
 # 'one' must not drag in 'oneplus'
-branch prefix; echo c >apps/oneplus/x.css && commit
+branch prefix; echo c >apps/qplus/x.css && commit
 expect "name prefix: only oneplus" '["oneplus"]' "" prefix
 
 branch later; echo c >apps/hello/x.css && commit
 before="$(git rev-parse HEAD)"
-echo d >apps/one/x.css && commit
+echo d >apps/q/x.css && commit
 expect "a later push still covers the whole branch" '["hello","one"]' "$before" later
 expect "force: everything" "$all" "" later true
 
@@ -84,10 +84,10 @@ branch sums; echo y >go.sum && commit
 expect_own "only go.sum: no own app, no canary" '[]' "" "" sums
 branch bld; echo y >>platform/scripts/build-app.sh && commit
 expect_own "only build-app.sh: no own app, no canary" '[]' "" "" bld
-branch one-deps; echo c >apps/one/x.css; echo y >>go.mod && commit
+branch one-deps; echo c >apps/q/x.css; echo y >>go.mod && commit
 expect "one folder and go.mod: every app is built" "$all" "" one-deps
 expect_own "one folder and go.mod: only one is own" '["one"]' "" "" one-deps
-branch kit-one; echo c >apps/one/x.css; echo y >>platform/appkit/kit.go && commit
+branch kit-one; echo c >apps/q/x.css; echo y >>platform/appkit/kit.go && commit
 expect_own "one folder and appkit: only one is own, no canary needed" '["one"]' "" "" kit-one
 branch harness; echo y >>e2e/lib.sh && commit
 expect "e2e/ only: every app is built" "$all" "" harness
@@ -117,7 +117,7 @@ if [[ "$(jq -c '[.apps, .own, .canary]' <<<"$got")" == "[$all,[],\"\"]" ]]; then
 echo y >>e2e/lib.sh && git add -A && git commit -qm "e2e"
 got="$(platform/scripts/changes.sh "$prod" main false "$tmp/running.json")"
 if [[ "$(jq -c '[.apps, .own, .canary]' <<<"$got")" == "[$all,[],\"hello\"]" ]]; then echo "ok   main, e2e/ and go.mod: every app built, none own, canary hello"; else echo "FAIL main e2e: $got"; fail=1; fi
-echo c >apps/one/x.css && git add -A && git commit -qm "one"
+echo c >apps/q/x.css && git add -A && git commit -qm "one"
 got="$(platform/scripts/changes.sh "$prod" main false "$tmp/running.json")"
 if [[ "$(jq -c '[.apps, .own, .canary]' <<<"$got")" == "[$all,[\"one\"],\"\"]" ]]; then echo "ok   main, one folder and shared files: only one is own"; else echo "FAIL main one: $got"; fail=1; fi
 # production already runs the new commit for everything but oneplus (not running): it is own

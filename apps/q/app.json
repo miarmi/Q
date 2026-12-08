@@ -1,0 +1,7 @@
+{
+  "name": "q",
+  "title": "Q",
+  "health": "/healthz",
+  "public": false,
+  "open_paths": ["/api/"]
+}

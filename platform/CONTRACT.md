@@ -48,7 +48,7 @@ and how apps run there. labd, the scripts and the workflows must all follow it.
 - Production: `<app>.<base>`. Preview: `<env>--<app>.<base>`. Control (domain
   mode): `<base>` itself, where labd's API, sign-in pages and list of apps
   answer.
-- App name: `^[a-z][a-z0-9]{1,19}$`, not `lab`, `www`, `api`, `mail`.
+- App name: `^[a-z][a-z0-9]{0,19}$`, not `lab`, `www`, `api`, `mail`.
 - Preview name from a branch (`previewName`): the branch name itself, when it
   matches `^[a-z0-9]([a-z0-9-]{0,28}[a-z0-9])?$`, has no `--` and is not `prod`
   or `main`. Any other branch is tested but gets no preview, so no two branches

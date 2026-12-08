@@ -214,7 +214,7 @@ e2e/                     Playwright harness, local app runner, screenshot helper
 
 ## App contract
 
-- Name matches `^[a-z][a-z0-9]{1,19}$`. Reserved: `lab`, `www`, `api`, `mail`.
+- Name matches `^[a-z][a-z0-9]{0,19}$`. Reserved: `lab`, `www`, `api`, `mail`.
 - `app.json`: `{"name": "hello", "title": "Hello", "health": "/healthz", "public": false}`.
   Optional `"memory": "256M"`. `public: true` skips the login gate (only for
   apps with nothing private in them). Optional `"open_paths": ["/kid/"]`: up
